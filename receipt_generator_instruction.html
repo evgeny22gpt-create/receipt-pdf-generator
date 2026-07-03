@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Инструкция: генератор чеков PDF</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; margin: 32px; color: #111827; line-height: 1.5; }
+    main { max-width: 900px; margin: 0 auto; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 5px; }
+    a { color: #0f766e; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Генератор чеков PDF</h1>
+  <ol>
+    <li>Запустите приложение двойным кликом: <a href="run_receipt_generator.bat">run_receipt_generator.bat</a>. Если собран EXE, откроется <code>dist\ReceiptGenerator\ReceiptGenerator.exe</code>.</li>
+    <li>Нажмите <strong>Сканировать</strong> или добавьте папку, где лежат CSV и HTML-шаблоны.</li>
+    <li>Выберите CSV с данными и HTML-шаблон чека.</li>
+    <li>В поле <strong>Строки</strong> укажите <code>all</code>, <code>1</code>, <code>1-3</code> или <code>1,4,7</code>. Можно также выделить строки в таблице.</li>
+    <li>Проверьте одну запись через <strong>Предпросмотр HTML</strong> или <strong>Предпросмотр PDF</strong>.</li>
+    <li>Оставьте включённым <strong>Создать ZIP с PDF</strong>, если нужен архив всех созданных PDF.</li>
+    <li>Нажмите <strong>Сгенерировать HTML и PDF</strong>. Результаты появятся в папке <code>output</code>.</li>
+  </ol>
+  <p>Тестовый CSV: <a href="sample_data/receipts_test_batch.csv">sample_data/receipts_test_batch.csv</a>.</p>
+  <p>Тестовый шаблон: <a href="sample_templates/receipt_template.html">sample_templates/receipt_template.html</a>.</p>
+  <p>Портфолио-пример: <a href="examples/agency_receipts/README.md">examples/agency_receipts/README.md</a>.</p>
+</main>
+</body>
+</html>

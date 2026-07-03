@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <title>Чек {{Номер}}</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+    }
+    .receipt {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    .muted {
+      color: #4b5563;
+      font-size: 12px;
+    }
+    .summary {
+      margin: 18px 0;
+      font-size: 14px;
+    }
+    .total {
+      margin-top: 22px;
+      text-align: right;
+      font-size: 20px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="receipt">
+    <section class="top">
+      <div>
+        <h1>Чек № {{Номер}}</h1>
+        <div class="muted">Сформировано: {{generated_at}}</div>
+      </div>
+      <div>
+        <strong>Генератор чеков</strong><br>
+        <span class="muted">CSV: {{csv_file}}</span>
+      </div>
+    </section>
+
+    <section class="summary">
+      <p><strong>Клиент:</strong> {{Клиент}}</p>
+      <p><strong>Дата:</strong> {{Дата}}</p>
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Услуга</th>
+          <th>Комментарий</th>
+          <th>Сумма</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{Услуга}}</td>
+          <td>{{Комментарий}}</td>
+          <td>{{Сумма}} ₽</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total">Итого: {{Сумма}} ₽</div>
+  </main>
+</body>
+</html>

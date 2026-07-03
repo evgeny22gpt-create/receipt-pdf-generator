@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <title>Квитанция {{Номер}}</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+    }
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+    .muted {
+      color: #475569;
+      font-size: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+      margin: 18px 0 22px;
+    }
+    .total {
+      margin-top: 20px;
+      text-align: right;
+      font-size: 20px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="header">
+      <div>
+        <h1>Квитанция {{Номер}}</h1>
+        <div class="muted">Сформировано: {{generated_at}}</div>
+      </div>
+      <div>
+        <strong>North Studio</strong><br>
+        <span class="muted">Пакетная генерация документов</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div><strong>Клиент:</strong> {{Клиент}}</div>
+      <div><strong>Дата:</strong> {{Дата}}</div>
+      <div><strong>Менеджер:</strong> {{Менеджер}}</div>
+      <div><strong>Файл CSV:</strong> {{csv_file}}</div>
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Проект</th>
+          <th>Комментарий</th>
+          <th>Сумма</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{Проект}}</td>
+          <td>{{Комментарий}}</td>
+          <td>{{Сумма}} ₽</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total">Итого к оплате: {{Сумма}} ₽</div>
+  </main>
+</body>
+</html>
